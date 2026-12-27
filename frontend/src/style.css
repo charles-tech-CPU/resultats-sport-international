@@ -42,3 +42,6 @@ input, select { font: inherit; padding: 6px 8px; border: 1px solid var(--border)
 .table th, .table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
 .table thead th { background: var(--soft); font-size: 0.9rem; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Retour au portail du foyer, comme dans les autres applis */
+.portal-link { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: var(--muted); text-decoration: none; margin-right: 6px; }
+.portal-link:hover { color: var(--text); background: var(--soft); }
