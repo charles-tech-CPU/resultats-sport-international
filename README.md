@@ -1,7 +1,7 @@
 # Résultats sport international
 
 Un réceptacle pour les résultats des sports qui n'ont pas leur propre appli : **rugby, handball, basketball,
-hockey sur glace, natation, MMA, badminton, tennis de table et athlétisme**. La veille sportive hebdomadaire les
+hockey sur glace, natation, MMA, badminton, tennis de table, athlétisme et volleyball**. La veille sportive hebdomadaire les
 écrit par l'API ; le frontend sert à les consulter et à les filtrer par sport et par période.
 Backend Java 21 / Spring Boot 3, frontend Vue 3 + Vite, base PostgreSQL.
 
@@ -52,7 +52,7 @@ donc rien.
 ```
 
 Codes de sport : `RUGBY`, `HANDBALL`, `BASKETBALL`, `HOCKEY`, `NATATION`, `MMA`, `BADMINTON`, `TENNIS_DE_TABLE`,
-`ATHLETISME`.
+`ATHLETISME`, `VOLLEYBALL`.
 
 ## 2. API
 
@@ -66,7 +66,7 @@ au démarrage) : à éviter sur le serveur. La lecture est libre ; le frontend n
 | POST | `/api/results/batch` | Toute la veille (500 au plus) : tout ou rien, l'erreur dit quel résultat est en cause. Renvoie `{created, updated, ids}` |
 | GET | `/api/results?sport=RUGBY&sport=MMA&from=2026-12-01&to=2026-12-31&q=france&competition=…&page=0&size=50` | Recherche, les plus récents d'abord : `{items, total}` |
 | GET / PUT / DELETE | `/api/results/{id}` | Lire / remplacer / supprimer |
-| GET | `/api/sports?from=&to=` | Les 9 sports et leur nombre de résultats sur la période |
+| GET | `/api/sports?from=&to=` | Les 10 sports et leur nombre de résultats sur la période |
 | GET | `/api/competitions?sport=` | Compétitions d'un sport (filtre du frontend) |
 
 ```bash

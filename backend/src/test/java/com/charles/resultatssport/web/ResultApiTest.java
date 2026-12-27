@@ -169,7 +169,7 @@ class ResultApiTest {
                 .isZero(); // le % est un caractere, pas un joker
 
         JsonNode sports = call(200, get("/api/sports?from=2026-01-01"), null, false);
-        assertThat(sports).hasSize(9);
+        assertThat(sports).hasSize(10);
         assertThat(sports.findValuesAsText("count")).contains("1");
         assertThat(call(200, get("/api/competitions?sport=MMA"), null, false)
                         .get(0)
@@ -185,6 +185,24 @@ class ResultApiTest {
                 .isEqualTo("Corrige");
         call(204, delete("/api/results/" + id), null, true);
         call(404, get("/api/results/" + id), null, false);
+    }
+
+    @Test
+    void volleyballCommeLesAutresSports() throws Exception {
+        Map<String, Object> volley = rugby();
+        volley.put("sport", "VOLLEYBALL");
+        volley.put("competition", "Ligue des nations");
+        volley.put("score1", 3);
+        volley.put("score2", 1);
+        volley.put("scoreDetail", "25-20 23-25 25-18 25-22");
+        volley.remove("externalRef");
+        JsonNode saved = call(201, post("/api/results"), volley, true);
+        assertThat(saved.path("sportLabel").asText()).isEqualTo("Volleyball");
+        assertThat(saved.path("winner").asInt()).isEqualTo(1);
+        assertThat(call(200, get("/api/results?sport=VOLLEYBALL"), null, false)
+                        .path("total")
+                        .asInt())
+                .isEqualTo(1);
     }
 
     @Test

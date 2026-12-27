@@ -1,6 +1,6 @@
 <template>
   <h1>Résultats</h1>
-  <p class="muted">Rugby, handball, basket, hockey, natation, MMA, badminton, tennis de table et athlétisme, enregistrés chaque semaine par la veille sportive.</p>
+  <p class="muted">Rugby, handball, basket, hockey, natation, MMA, badminton, tennis de table, athlétisme et volleyball, enregistrés chaque semaine par la veille sportive.</p>
 
   <div class="chips" role="group" aria-label="Sports">
     <button type="button" class="chip" :class="{ active: !picked.length }" @click="picked = []">Tous</button>

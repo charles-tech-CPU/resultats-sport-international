@@ -10,7 +10,8 @@ public enum Sport {
     MMA("MMA"),
     BADMINTON("Badminton"),
     TENNIS_DE_TABLE("Tennis de table"),
-    ATHLETISME("Athlétisme");
+    ATHLETISME("Athlétisme"),
+    VOLLEYBALL("Volleyball");
 
     private final String label;
 

@@ -7,7 +7,8 @@ export const ICONS = {
   MMA: '🥊',
   BADMINTON: '🏸',
   TENNIS_DE_TABLE: '🏓',
-  ATHLETISME: '🏃'
+  ATHLETISME: '🏃',
+  VOLLEYBALL: '🏐'
 }
 
 const iso = d => d.toISOString().slice(0, 10)
